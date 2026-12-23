@@ -81,4 +81,4 @@ docker run --rm invopt-ops
 pytest -q tests/test_serving.py
 ```
 
-The [Dockerfile](../Dockerfile) builds a self-contained demonstration. The container runs the synthetic workflow and exits. With `--rm` its local outputs disappear on exit. The local Python workflow and tests were exercised separately. The image build and container run remain unverified.
+The [Dockerfile](../Dockerfile) builds a self-contained demonstration. The container runs the synthetic workflow and exits. With `--rm` its local outputs disappear on exit. The local Python workflow and tests were exercised separately. The [CI workflow](../.github/workflows/ci.yml) builds the image and runs the container on every push.
