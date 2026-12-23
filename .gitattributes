@@ -1,0 +1,2 @@
+# The notebooks are presentation only; keep them out of GitHub's language statistics.
+*.ipynb linguist-documentation
