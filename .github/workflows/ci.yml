@@ -74,3 +74,20 @@ jobs:
           invopt predict --synthetic
           invopt replenish --synthetic --capacity 40
           invopt monitor --synthetic --window 28
+
+  # The image of the Dockerfile: built from the files it copies, then run once. The
+  # container generates the synthetic set, keeps one model, writes orders under a limit,
+  # runs the checks and exits. A command that fails fails the job.
+  docker:
+    name: Docker image, build and run
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -t invopt-ops .
+
+      - name: Run the container
+        run: docker run --rm invopt-ops
