@@ -1,0 +1,43 @@
+# Data is downloaded, never committed
+data/
+*.zip
+
+# Generated outputs (figures are kept)
+reports/**/*.csv
+reports/**/*.npz
+# What the closed-loop runs of `invopt censored` were made under; kept with their totals
+reports/*_censored.json
+# Sessions of the advisor; the few kept for replay are in reports/agent_sessions/examples/
+reports/agent_sessions/*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Notebooks and editors
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Credentials
+kaggle.json
+.env
+# Sessions of the behaviour benchmark (invopt agent-eval); its report is kept
+reports/agent_evaluation/
+# Runs of a store of the check (--store); the stores are side by side in reports/stores.md
+reports/stores/
+# Runs on synthetic data (`--synthetic`), and totals a smaller run set aside
+reports/synthetic/
+reports/**/*.previous.*
+# Private copies of development records; not part of the public repository
+_private/
+# Bundles of `invopt train` and what `invopt predict`, `replenish` and `monitor` write
+models/
+reports/serving/

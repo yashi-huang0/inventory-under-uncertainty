@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 362" width="1080" height="362" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">From an 11-unit target to a one-unit order</title>
+<desc id="desc">Synthetic item FOODS_1_001 has five units on hand and two on order. It requests four to reach eleven. It receives one unit under the shared capacity limit.</desc>
+<rect x="1" y="1" width="1078" height="360" rx="19" fill="#ffffff" stroke="#ccdae4" stroke-width="2" />
+<text x="35" y="48" text-anchor="start" font-size="28" font-weight="700" fill="#172f46" letter-spacing="0">How a four-unit request becomes a one-unit order</text>
+<text x="36" y="82" text-anchor="start" font-size="20" font-weight="400" fill="#415b71" letter-spacing="0">Synthetic example   /   FOODS_1_001   /   30 items share a daily limit of 40 units</text>
+<rect x="285" y="146" width="47" height="42" rx="6" fill="#1661ba" stroke="none" stroke-width="1" />
+<rect x="285" y="234" width="47" height="42" rx="6" fill="#1661ba" stroke="none" stroke-width="1" />
+<rect x="341" y="146" width="47" height="42" rx="6" fill="#1661ba" stroke="none" stroke-width="1" />
+<rect x="341" y="234" width="47" height="42" rx="6" fill="#1661ba" stroke="none" stroke-width="1" />
+<rect x="397" y="146" width="47" height="42" rx="6" fill="#1661ba" stroke="none" stroke-width="1" />
+<rect x="397" y="234" width="47" height="42" rx="6" fill="#1661ba" stroke="none" stroke-width="1" />
+<rect x="453" y="146" width="47" height="42" rx="6" fill="#1661ba" stroke="none" stroke-width="1" />
+<rect x="453" y="234" width="47" height="42" rx="6" fill="#1661ba" stroke="none" stroke-width="1" />
+<rect x="509" y="146" width="47" height="42" rx="6" fill="#1661ba" stroke="none" stroke-width="1" />
+<rect x="509" y="234" width="47" height="42" rx="6" fill="#1661ba" stroke="none" stroke-width="1" />
+<rect x="565" y="146" width="47" height="42" rx="6" fill="#d6e9ff" stroke="#1661ba" stroke-width="2" />
+<path d="M577 167H600" fill="none" stroke="#1661ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M590 159l10 8 -10 8" fill="none" stroke="#1661ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="565" y="234" width="47" height="42" rx="6" fill="#d6e9ff" stroke="#1661ba" stroke-width="2" />
+<path d="M577 255H600" fill="none" stroke="#1661ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M590 247l10 8 -10 8" fill="none" stroke="#1661ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="621" y="146" width="47" height="42" rx="6" fill="#d6e9ff" stroke="#1661ba" stroke-width="2" />
+<path d="M633 167H656" fill="none" stroke="#1661ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M646 159l10 8 -10 8" fill="none" stroke="#1661ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="621" y="234" width="47" height="42" rx="6" fill="#d6e9ff" stroke="#1661ba" stroke-width="2" />
+<path d="M633 255H656" fill="none" stroke="#1661ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M646 247l10 8 -10 8" fill="none" stroke="#1661ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="677" y="146" width="47" height="42" rx="6" fill="#dff3ee" stroke="#007863" stroke-width="2" />
+<path d="M691 167h19m-9.5 -9.5v19" fill="none" stroke="#007863" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="677" y="234" width="47" height="42" rx="6" fill="#007863" stroke="none" stroke-width="1" />
+<path d="M691 255l6 6 12 -14" fill="none" stroke="white" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="733" y="146" width="47" height="42" rx="6" fill="#dff3ee" stroke="#007863" stroke-width="2" />
+<path d="M747 167h19m-9.5 -9.5v19" fill="none" stroke="#007863" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="733" y="234" width="47" height="42" rx="6" fill="#f8fafc" stroke="#8ba2b7" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="789" y="146" width="47" height="42" rx="6" fill="#dff3ee" stroke="#007863" stroke-width="2" />
+<path d="M803 167h19m-9.5 -9.5v19" fill="none" stroke="#007863" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="789" y="234" width="47" height="42" rx="6" fill="#f8fafc" stroke="#8ba2b7" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="845" y="146" width="47" height="42" rx="6" fill="#dff3ee" stroke="#007863" stroke-width="2" />
+<path d="M859 167h19m-9.5 -9.5v19" fill="none" stroke="#007863" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="845" y="234" width="47" height="42" rx="6" fill="#f8fafc" stroke="#8ba2b7" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="420" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="#1661ba" letter-spacing="0">5 on hand</text>
+<text x="616" y="131" text-anchor="middle" font-size="19" font-weight="700" fill="#1661ba" letter-spacing="0">2 on order</text>
+<text x="784" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="#007863" letter-spacing="0">4 requested</text>
+<text x="35" y="175" text-anchor="start" font-size="23" font-weight="700" fill="#172f46" letter-spacing="0">Before allocation</text>
+<text x="35" y="263" text-anchor="start" font-size="23" font-weight="700" fill="#172f46" letter-spacing="0">After allocation</text>
+<path d="M35 210H1045" fill="none" stroke="#ccdae4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="925" y="175" text-anchor="start" font-size="22" font-weight="700" fill="#172f46" letter-spacing="0">Target 11</text>
+<text x="925" y="263" text-anchor="start" font-size="22" font-weight="700" fill="#007863" letter-spacing="0">Total 8</text>
+<rect x="23" y="302" width="1034" height="44" rx="9" fill="#f3f7fb" stroke="none" stroke-width="1" />
+<text x="540" y="331" text-anchor="middle" font-size="20" font-weight="400" fill="#172f46" letter-spacing="0">The policy grants one unit. That brings the inventory position to eight, three short of the target.</text>
+</svg>

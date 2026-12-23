@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="592" height="636" viewBox="0 0 592 636" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">How the advisor verifies an allocation</title>
+<desc id="desc">The planner requests a split of 60 units. Python retrieves a forecast, allocates the units and checks feasibility. The validator checks each structured claim against a tool record. Failed claims get one retry before withdrawal.</desc>
+<rect x="0" y="0" width="592" height="636" rx="15" fill="#181a1d" stroke="none" stroke-width="1.2" />
+<rect x="144.5" y="24" width="303" height="52" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="296" y="45.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">Planner asks how to allocate</text>
+<text x="296" y="64.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">60 units across three items</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M296 76V103" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M292 98l4 5 4 -5" />
+<rect x="151" y="106" width="290" height="52" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="296" y="127.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">Retrieve forecasts and</text>
+<text x="296" y="146.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">inventory positions</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M296 158V185" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M292 180l4 5 4 -5" />
+<rect x="145" y="188" width="302" height="52" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="296" y="209.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">Rank units by expected savings</text>
+<text x="296" y="228.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">and allocate up to the cap</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M296 240V267" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M292 262l4 5 4 -5" />
+<rect x="151" y="270" width="290" height="52" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="296" y="291.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">Verify whole units and</text>
+<text x="296" y="310.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">the 60-unit limit</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M296 322V349" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M292 344l4 5 4 -5" />
+<rect x="149" y="352" width="294" height="52" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="296" y="373.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">Submit each numerical claim</text>
+<text x="296" y="392.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">with its source record</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M296 404V431" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M292 426l4 5 4 -5" />
+<rect x="128.5" y="434" width="335" height="52" rx="13" fill="#041726" stroke="#437096" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="296" y="465.44" fill="#e1f1ff" font-size="16" text-anchor="middle" font-weight="600">Does the claim match the tool record?</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M296 486V502" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M296 502H157Q149 502 149 510V555" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M145 550l4 5 4 -5" />
+<rect x="124" y="515" width="50" height="26" rx="13" fill="#041726" stroke="#305776" stroke-width="1.2" />
+<text x="149" y="532.76" fill="#c9e8ff" font-size="14" text-anchor="middle" font-weight="600">Yes</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M296 502H435Q443 502 443 510V555" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M439 550l4 5 4 -5" />
+<rect x="418" y="515" width="50" height="26" rx="13" fill="#041726" stroke="#305776" stroke-width="1.2" />
+<text x="443" y="532.76" fill="#c9e8ff" font-size="14" text-anchor="middle" font-weight="600">No</text>
+<rect x="27" y="558" width="244" height="54" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="149" y="590.44" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">Accept the claim</text>
+<rect x="317" y="558" width="252" height="54" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="443" y="580.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">Retry once, then withdraw</text>
+<text x="443" y="599.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">the claim if it still fails</text>
+</svg>

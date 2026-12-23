@@ -1,0 +1,91 @@
+# The study behind the choice of a conformal variant: every variant on five methods, on
+# the validation part only. It differs from default.yaml in the methods, the output folder
+# and the costs: the study was run on 2026-12-04 and 2026-12-05 under the earlier cost
+# setting of 300 to 1, and its report is kept as written. Pinball loss, coverage and stock
+# at a matched fill rate do not depend on the costs.
+#
+#   invopt backtest --ml --conformal --validation --config configs/conformal_study.yaml
+#   invopt compare --config configs/conformal_study.yaml
+
+data:
+  raw_dir: data/raw        # where the M5 CSV files live
+  store_id: CA_1
+  cat_id: FOODS            # set to null to keep every category in the store
+
+simulation:
+  test_days: 84            # held-out days replayed by the simulator
+  lead_time: 2             # days between placing an order and receiving it
+  review_period: 1         # days between ordering decisions
+
+costs:
+  holding_rate_per_day: 0.001   # holding cost per unit per day, as a fraction of unit price
+  stockout_margin: 0.30         # lost margin per unit of unmet demand, as a fraction of unit price
+
+forecast:
+  window_days: 56                           # history used by the empirical-quantile baseline
+  ma_window_days: 28                        # days averaged by the moving-average baselines
+  error_window_days: 91                     # recent forecasts, or days, behind each spread estimate
+  smoothing_alpha: 0.1                      # Croston and TSB: demand size (and Croston's interval)
+  smoothing_beta: 0.1                       # TSB: probability of a sale
+  weekday_index_weeks: 52                   # history behind the department weekday index
+  service_levels: [0.70, 0.75, 0.80, 0.85, 0.90, 0.95]  # target quantiles swept to trace the frontier
+  ml_train_days: 728                        # days of windows a machine learning model is fitted on
+  ml_seed: 0                                # random seed of the machine learning models
+  ml_threads: null                          # threads per model; null leaves it to the library
+  conformal_window_days: 91                 # days of a method's own scores behind a conformal shift
+  conformal_gamma: 0.005                    # adaptive variant: step of the level after each outcome
+
+backtest:
+  n_folds: 6               # validation folds, all before the last `simulation.test_days` days
+  fold_days: 28            # test days per fold
+  step_days: 56            # days between fold starts; 28 would make the folds contiguous
+  min_train_days: 364      # history required before the first fold
+  warmup_days: 2           # days at the start of each fold left out of cost and service metrics
+  methods:                 # names from invopt.forecast.FACTORIES
+    - tsb_negbin
+  ml_methods:              # added by `invopt backtest --ml`; each is fitted once per fold
+    - glm_negbin
+    - lgbm_negbin
+    - lgbm_quantile
+    - xgb_quantile
+  conformal_methods:       # added by `invopt backtest --conformal`: every variant on five methods
+    - tsb_negbin_conformal_pooled
+    - tsb_negbin_conformal_scaled
+    - tsb_negbin_conformal_item
+    - tsb_negbin_conformal_adaptive
+    - tsb_negbin_conformal_split
+    - glm_negbin_conformal_pooled
+    - glm_negbin_conformal_scaled
+    - glm_negbin_conformal_item
+    - glm_negbin_conformal_adaptive
+    - glm_negbin_conformal_split
+    - lgbm_negbin_conformal_pooled
+    - lgbm_negbin_conformal_scaled
+    - lgbm_negbin_conformal_item
+    - lgbm_negbin_conformal_adaptive
+    - lgbm_negbin_conformal_split
+    - lgbm_quantile_conformal_pooled
+    - lgbm_quantile_conformal_scaled
+    - lgbm_quantile_conformal_item
+    - lgbm_quantile_conformal_adaptive
+    - lgbm_quantile_conformal_split
+    - xgb_quantile_conformal_pooled
+    - xgb_quantile_conformal_scaled
+    - xgb_quantile_conformal_item
+    - xgb_quantile_conformal_adaptive
+    - xgb_quantile_conformal_split
+
+tuning:                    # `invopt tune`: random search on the train and validation parts
+  n_trials: 8              # settings tried per method, the default included
+  seed: 0
+  params_file: configs/ml_tuned.yaml   # the best settings; read by every other command
+
+compare:                   # `invopt compare`: confidence intervals by a two-way block bootstrap
+  reference: tsb_negbin    # the method every other one is compared with
+  n_boot: 2000             # replicates; each draws items and 7-day blocks with replacement
+  seed: 0
+  confidence: 0.95
+  fill_rates: [0.90, 0.95] # methods are also compared at these fill rates; the figure shows the last
+
+output:
+  reports_dir: reports/conformal_study

@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invopt"
+version = "0.1.0"
+description = "Inventory optimization under forecast uncertainty on the M5 retail dataset"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pyyaml>=6.0",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+# kaggle 2.2.x imports six without declaring it; drop six once that is fixed upstream.
+data = ["kaggle>=1.6", "six>=1.16"]
+# The machine learning forecasters, and matplotlib for the comparison figure.
+ml = ["scikit-learn>=1.4", "lightgbm>=4.0", "xgboost>=2.0", "matplotlib>=3.8"]
+# statsmodels is only used by invopt.eda (STL, unit-root tests). The modelling libraries
+# are here so that the tests of the machine learning forecasters run.
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+    "statsmodels>=0.14",
+    "scikit-learn>=1.4",
+    "lightgbm>=4.0",
+    "xgboost>=2.0",
+]
+# No jupyterlab here: its install exceeds the Windows path limit when the repo sits in a deep
+# folder. ipykernel is enough to run the notebooks in VS Code or with nbclient.
+notebooks = [
+    "matplotlib>=3.8",
+    "statsmodels>=0.14",
+    "ipykernel>=6.0",
+    "nbclient>=0.10",
+]
+
+# The advisor: the Anthropic SDK for the agent, Streamlit for the page. Not part of `dev`:
+# the tests script the client, so they need no key, no network and neither library.
+agent = ["anthropic>=1.0", "streamlit>=1.40"]
+
+[project.scripts]
+invopt = "invopt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+invopt = ["agent/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Notebook cells are presentation: long print and plot lines are fine there.
+"notebooks/*.ipynb" = ["E501"]

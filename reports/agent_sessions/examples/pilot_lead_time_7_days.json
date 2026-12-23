@@ -1,0 +1,457 @@
+{
+ "version": 2,
+ "started": "2026-12-16T23:32:59+00:00",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "commit": "2f59794",
+ "config_hash": "c93e2a7fe4373747",
+ "prompt_hash": "019ac49eab1c7162",
+ "test_unlocked": false,
+ "tokens": {
+  "input": 8,
+  "output": 2215,
+  "cache_write": 15037,
+  "cache_read": 18823
+ },
+ "cost_usd": 0.1233,
+ "budget_usd": 1.0,
+ "over_budget_usd": 0.0,
+ "validate_claims": true,
+ "claims_checked": 12,
+ "claims_withdrawn": 0,
+ "events": [
+  {
+   "type": "user",
+   "text": "My lead time is 7 days, not 2. How much more stock do I need for a 95% fill rate, and does LightGBM still beat TSB?"
+  },
+  {
+   "type": "usage",
+   "input": 4,
+   "output": 156,
+   "cache_write": 5944,
+   "cache_read": 0,
+   "cost_usd": 0.0329,
+   "seconds": 1.561,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "type": "tool_call",
+   "name": "list_methods",
+   "input": {}
+  },
+  {
+   "type": "tool_result",
+   "name": "list_methods",
+   "is_error": false,
+   "text": "{\"methods\": [{\"method\": \"empirical_quantile\", \"label\": \"Empirical quantile\", \"family\": \"Classical baseline\", \"how\": \"Quantile of the item's own 3-day totals over the last 56 days.\", \"stored_forecast\": false}, {\"method\": \"seasonal_naive\", \"label\": \"Seasonal naive, own errors\", \"family\": \"Classical baseline\", \"how\": \"Same days one week earlier, spread from its own past errors.\", \"stored_forecast\": false}, {\"method\": \"ma_normal\", \"label\": \"Moving average, textbook normal\", \"family\": \"Classical baseline\", \"how\": \"28-day moving average with the textbook normal safety stock.\", \"stored_forecast\": false}, {\"method\": \"ma_normal_rmse\", \"label\": \"Moving average, normal on own errors\", \"family\": \"Classical baseline\", \"how\": \"28-day moving average, normal spread from its own past errors.\", \"stored_forecast\": false}, {\"method\": \"ma_poisson\", \"label\": \"Moving average, Poisson\", \"family\": \"Classical baseline\", \"how\": \"28-day moving average as the mean of a Poisson count.\", \"stored_forecast\": false}, {\"method\": \"ma_negbin\", \"label\": \"Moving average, negative binomial\", \"family\": \"Classical baseline\", \"how\": \"28-day moving average as the mean of a negative binomial count.\", \"stored_forecast\": false}, {\"method\": \"ma_negbin_weekday\", \"label\": \"Moving average, neg. binomial, weekday index\", \"family\": \"Classical baseline\", \"how\": \"The same with the department's weekday pattern.\", \"stored_forecast\": false}, {\"method\": \"croston_negbin\", \"label\": \"Croston, negative binomial\", \"family\": \"Classical baseline\", \"how\": \"Croston's method for intermittent demand, negative binomial spread.\", \"stored_forecast\": false}, {\"method\": \"tsb_negbin\", \"label\": \"TSB, negative binomial\", \"family\": \"Classical baseline\", \"how\": \"TSB (Teunter, Syntetos, Babai): a smoothed chance of a sale times a smoothed size, negative binomial spread. The best classical baseline here.\", \"stored_forecast\": true}, {\"method\": \"tsb_negbin_conformal_scaled\", \"label\": \"TSB, negative binomial + conformal, scaled\", \"family\": \"Conformal calibration of a method\", \"how\": \"tsb_negbin with its quantiles shifted by its own recent misses (scaled).\", \"stored_forecast\": false}, {\"method\": \"ridge_negbin\", \"label\": \"Ridge regression, negative binomial\", \"family\": \"Machine learning: mean, then negative binomial\", \"how\": \"Ridge regression on the shared feature table, pooled over items.\", \"stored_forecast\": false}, {\"method\": \"lasso_negbin\", \"label\": \"Lasso regression, negative binomial\", \"family\": \"Machine learning: mean, then negative binomial\", \"how\": \"Lasso regression on the shared feature table, pooled over items.\", \"stored_forecast\": false}, {\"method\": \"glm_negbin\", \"label\": \"Poisson regression, negative binomial\", \"family\": \"Machine learning: mean, then negative binomial\", \"how\": \"Poisson regression on the shared feature table, pooled over items.\", \"stored_forecast\": false}, {\"method\": \"rf_negbin\", \"label\": \"Random forest, negative binomial\", \"family\": \"Machine learning: mean, then negative binomial\", \"how\": \"Random forest on the shared feature table, pooled over items.\", \"stored_forecast\": false}, {\"method\": \"mlp_negbin\", \"label\": \"Neural network, negative binomial\", \"family\": \"Machine learning: mean, then negative binomial\", \"how\": \"Neural network on the shared feature table, pooled over items.\", \"stored_forecast\": false}, {\"method\": \"lgbm_negbin\", \"label\": \"LightGBM, negative binomial\", \"family\": \"Machine learning: mean, then negative binomial\", \"how\": \"LightGBM forecast of the mean, negative binomial on its own errors.\", \"stored_forecast\": true}, {\"method\": \"xgb_negbin\", \"label\": \"XGBoost, negative binomial\", \"family\": \"Machine learning: mean, then negative binomial\", \"how\": \"XGBoost forecast of the mean, negative binomial on its own errors.\", \"stored_forecast\": false}, {\"method\": \"lgbm_quantile\", \"label\": \"LightGBM, pinball loss\", \"family\": \"Machine learning: pinball loss\", \"how\": \"LightGBM trained on the pinball loss, one model per level.\", \"stored_forecast\": false}, {\"method\": \"lgbm_quantile_conformal_scaled\", \"label\": \"LightGBM, pinball loss + conformal, scaled\", \"family\": \"Conformal calibration of a method\", \"how\": \"lgbm_quantile with its quantiles shifted by its own recent misses (scaled).\", \"stored_forecast\": false}, {\"method\": \"xgb_quantile\", \"label\": \"XGBoost, pinball loss\", \"family\": \"Machine learning: pinball loss\", \"how\": \"XGBoost trained on the pinball loss, one model per level.\", \"stored_forecast\": false}, {\"method\": \"xgb_quantile_conformal_scaled\", \"label\": \"XGBoost, pinball loss + conformal, scaled\", \"family\": \"Conformal calibration of a method\", \"how\": \"xgb_quantile with its quantiles shifted by its own recent misses (scaled).\", \"stored_forecast\": false}, {\"method\": \"ma_cover\", \"label\": \"ma_cover\", \"family\": \"Ordering rule, no forecast\", \"how\": \"No forecast: a fixed multiple of mean demand for every item. Its six slots are multiples (0.75 to 3.0), not service levels.\", \"stored_forecast\": false}], \"reference\": \"tsb_negbin\", \"notes\": [\"Every method has stored scores (score_methods, compare_methods).\", \"get_forecast, simulate_item and recommend_level need a stored forecast: only methods with stored_forecast true.\", \"A forecast is of total demand over 3 days: lead time 2 plus review period 1.\"]}",
+   "seconds": 0.867
+  },
+  {
+   "type": "tool_call",
+   "name": "portfolio_results",
+   "input": {
+    "topic": "lead_time_and_review"
+   }
+  },
+  {
+   "type": "tool_result",
+   "name": "portfolio_results",
+   "is_error": false,
+   "text": "{\"cite\": {\"call\": \"c1\", \"figures\": 94, \"metrics\": [\"stock_at_fill_rate\", \"days_of_supply\", \"service_level\"], \"claim_like\": {\"source\": \"c1\", \"metric\": \"stock_at_fill_rate\", \"method\": \"lgbm_negbin\", \"part\": \"validation\", \"scenario\": \"default\", \"target\": {\"fill_rate\": 0.95}}}, \"topic\": \"lead_time_and_review\", \"part\": \"validation\", \"about\": \"Stock needed for the same fill rate (target) under other lead times and a weekly review; each scenario is a full refit. stock_value is the value of stock at the end of an average day, in dollars. Compare stock across scenarios, never cost at a nominal level. Scenarios: default (lead time 2), lead_1, lead_3, lead_7, weekly_review.\", \"reference_method\": \"tsb_negbin\", \"rows_matched\": 30, \"rows_shown\": 30, \"rows\": [{\"scenario\": \"default\", \"protection_interval\": 3, \"method\": \"lgbm_negbin\", \"target\": 0.95, \"level\": 0.90274, \"stock_value\": 26227.0, \"days_of_supply\": 3.2718, \"stock_value_vs_reference\": -13.582, \"stock_value_vs_reference_lower\": -15.996, \"stock_value_vs_reference_upper\": -10.454, \"stock_vs_base\": 1.0}, {\"scenario\": \"default\", \"protection_interval\": 3, \"method\": \"lgbm_quantile\", \"target\": 0.95, \"level\": 0.90488, \"stock_value\": 27056.0, \"days_of_supply\": 3.3144, \"stock_value_vs_reference\": -10.847, \"stock_value_vs_reference_lower\": -13.547, \"stock_value_vs_reference_upper\": -8.0909, \"stock_vs_base\": 1.0}, {\"scenario\": \"default\", \"protection_interval\": 3, \"method\": \"glm_negbin\", \"target\": 0.95, \"level\": 0.89429, \"stock_value\": 28071.0, \"days_of_supply\": 3.4623, \"stock_value_vs_reference\": -7.5057, \"stock_value_vs_reference_lower\": -9.6103, \"stock_value_vs_reference_upper\": -5.1068, \"stock_vs_base\": 1.0}, {\"scenario\": \"default\", \"protection_interval\": 3, \"method\": \"tsb_negbin\", \"target\": 0.95, \"level\": 0.91609, \"stock_value\": 30348.0, \"days_of_supply\": 3.8096, \"stock_value_vs_reference\": 0.0, \"stock_value_vs_reference_lower\": 0.0, \"stock_value_vs_reference_upper\": 0.0, \"stock_vs_base\": 1.0}, {\"scenario\": \"default\", \"protection_interval\": 3, \"method\": \"ma_cover\", \"target\": 0.95, \"level\": null, \"stock_value\": 35929.0, \"days_of_supply\": 4.573, \"stock_value_vs_reference\": 18.389, \"stock_value_vs_reference_lower\": 11.228, \"stock_value_vs_reference_upper\": 27.194, \"stock_vs_base\": 1.0}, {\"scenario\": \"default\", \"protection_interval\": 3, \"method\": \"ma_normal\", \"target\": 0.95, \"level\": null, \"stock_value\": null, \"days_of_supply\": null, \"stock_value_vs_reference\": null, \"stock_value_vs_reference_lower\": null, \"stock_value_vs_reference_upper\": null, \"stock_vs_base\": null}, {\"scenario\": \"lead_1\", \"protection_interval\": 2, \"method\": \"lgbm_negbin\", \"target\": 0.95, \"level\": 0.90846, \"stock_value\": 20486.0, \"days_of_supply\": 2.5579, \"stock_value_vs_reference\": -13.74, \"stock_value_vs_reference_lower\": -16.55, \"stock_value_vs_reference_upper\": -10.784, \"stock_vs_base\": 0.78113}, {\"scenario\": \"lead_1\", \"protection_interval\": 2, \"method\": \"lgbm_quantile\", \"target\": 0.95, \"level\": 0.90377, \"stock_value\": 20970.0, \"days_of_supply\": 2.5543, \"stock_value_vs_reference\": -11.703, \"stock_value_vs_reference_lower\": -14.405, \"stock_value_vs_reference_upper\": -8.8309, \"stock_vs_base\": 0.77505}, {\"scenario\": \"lead_1\", \"protection_interval\": 2, \"method\": \"glm_negbin\", \"target\": 0.95, \"level\": 0.90087, \"stock_value\": 21650.0, \"days_of_supply\": 2.6578, \"stock_value_vs_reference\": -8.8401, \"stock_value_vs_reference_lower\": -10.859, \"stock_value_vs_reference_upper\": -5.8063, \"stock_vs_base\": 0.77127}, {\"scenario\": \"lead_1\", \"protection_interval\": 2, \"method\": \"tsb_negbin\", \"target\": 0.95, \"level\": 0.92334, \"stock_value\": 23749.0, \"days_of_supply\": 2.9776, \"stock_value_vs_reference\": 0.0, \"stock_value_vs_reference_lower\": 0.0, \"stock_value_vs_reference_upper\": 0.0, \"stock_vs_base\": 0.78256}, {\"scenario\": \"lead_1\", \"protection_interval\": 2, \"method\": \"ma_cover\", \"target\": 0.95, \"level\": null, \"stock_value\": 30126.0, \"days_of_supply\": 3.8364, \"stock_value_vs_reference\": 26.851, \"stock_value_vs_reference_lower\": 21.607, \"stock_value_vs_reference_upper\": 32.239, \"stock_vs_base\": 0.8385}, {\"scenario\": \"lead_1\", \"protection_interval\": 2, \"method\": \"ma_normal\", \"target\": 0.95, \"level\": null, \"stock_value\": null, \"days_of_supply\": null, \"stock_value_vs_reference\": null, \"stock_value_vs_reference_lower\": null, \"stock_value_vs_reference_upper\": null, \"stock_vs_base\": null}, {\"scenario\": \"lead_3\", \"protection_interval\": 4, \"method\": \"lgbm_negbin\", \"target\": 0.95, \"level\": 0.89633, \"stock_value\": 31437.0, \"days_of_supply\": 3.9186, \"stock_value_vs_reference\": -11.887, \"stock_value_vs_reference_lower\": -14.702, \"stock_value_vs_reference_upper\": -8.0201, \"stock_vs_base\": 1.1987}, {\"scenario\": \"lead_3\", \"protection_interval\": 4, \"method\": \"lgbm_quantile\", \"target\": 0.95, \"level\": 0.90434, \"stock_value\": 31979.0, \"days_of_supply\": 3.9361, \"stock_value_vs_reference\": -10.368, \"stock_value_vs_reference_lower\": -13.155, \"stock_value_vs_reference_upper\": -7.3543, \"stock_vs_base\": 1.182}, {\"scenario\": \"lead_3\", \"protection_interval\": 4, \"method\": \"glm_negbin\", \"target\": 0.95, \"level\": 0.88638, \"stock_value\": 33609.0, \"days_of_supply\": 4.1626, \"stock_value_vs_reference\": -5.7991, \"stock_value_vs_reference_lower\": -8.3167, \"stock_value_vs_reference_upper\": -3.1967, \"stock_vs_base\": 1.1973}, {\"scenario\": \"lead_3\", \"protection_interval\": 4, \"method\": \"tsb_negbin\", \"target\": 0.95, \"level\": 0.90821, \"stock_value\": 35678.0, \"days_of_supply\": 4.4787, \"stock_value_vs_reference\": 0.0, \"stock_value_vs_reference_lower\": 0.0, \"stock_value_vs_reference_upper\": 0.0, \"stock_vs_base\": 1.1756}, {\"scenario\": \"lead_3\", \"protection_interval\": 4, \"method\": \"ma_cover\", \"target\": 0.95, \"level\": null, \"stock_value\": 41847.0, \"days_of_supply\": 5.3307, \"stock_value_vs_reference\": 17.289, \"stock_value_vs_reference_lower\": 12.437, \"stock_value_vs_reference_upper\": 22.848, \"stock_vs_base\": 1.1647}, {\"scenario\": \"lead_3\", \"protection_interval\": 4, \"method\": \"ma_normal\", \"target\": 0.95, \"level\": null, \"stock_value\": null, \"days_of_supply\": null, \"stock_value_vs_reference\": null, \"stock_value_vs_reference_lower\": null, \"stock_value_vs_reference_upper\": null, \"stock_vs_base\": null}, {\"scenario\": \"lead_7\", \"protection_interval\": 8, \"method\": \"lgbm_negbin\", \"target\": 0.95, \"level\": 0.88903, \"stock_value\": 52766.0, \"days_of_supply\": 6.6089, \"stock_value_vs_reference\": -11.727, \"stock_value_vs_reference_lower\": -15.97, \"stock_value_vs_reference_upper\": -8.7751, \"stock_vs_base\": 2.0119}, {\"scenario\": \"lead_7\", \"protection_interval\": 8, \"method\": \"lgbm_quantile\", \"target\": 0.95, \"level\": 0.91196, \"stock_value\": 53501.0, \"days_of_supply\": 6.6419, \"stock_value_vs_reference\": -10.497, \"stock_value_vs_reference_lower\": -15.207, \"stock_value_vs_reference_upper\": -6.7835, \"stock_vs_base\": 1.9774}, {\"scenario\": \"lead_7\", \"protection_interval\": 8, \"method\": \"glm_negbin\", \"target\": 0.95, \"level\": 0.87962, \"stock_value\": 55721.0, \"days_of_supply\": 6.9655, \"stock_value_vs_reference\": -6.7834, \"stock_value_vs_reference_lower\": -10.611, \"stock_value_vs_reference_upper\": -4.5615, \"stock_vs_base\": 1.985}, {\"scenario\": \"lead_7\", \"protection_interval\": 8, \"method\": \"tsb_negbin\", \"target\": 0.95, \"level\": 0.89884, \"stock_value\": 59776.0, \"days_of_supply\": 7.5359, \"stock_value_vs_reference\": 0.0, \"stock_value_vs_reference_lower\": 0.0, \"stock_value_vs_reference_upper\": 0.0, \"stock_vs_base\": 1.9696}, {\"scenario\": \"lead_7\", \"protection_interval\": 8, \"method\": \"ma_cover\", \"target\": 0.95, \"level\": null, \"stock_value\": 69107.0, \"days_of_supply\": 8.8482, \"stock_value_vs_reference\": 15.611, \"stock_value_vs_reference_lower\": 9.0298, \"stock_value_vs_reference_upper\": 20.935, \"stock_vs_base\": 1.9234}, {\"scenario\": \"lead_7\", \"protection_interval\": 8, \"method\": \"ma_normal\", \"target\": 0.95, \"level\": null, \"stock_value\": null, \"days_of_supply\": null, \"stock_value_vs_reference\": null, \"stock_value_vs_reference_lower\": null, \"stock_value_vs_reference_upper\": null, \"stock_vs_base\": null}, {\"scenario\": \"weekly_review\", \"protection_interval\": 9, \"method\": \"lgbm_negbin\", \"target\": 0.95, \"level\": 0.81391, \"stock_value\": 59985.0, \"days_of_supply\": 7.6514, \"stock_value_vs_reference\": -10.487, \"stock_value_vs_reference_lower\": -13.305, \"stock_value_vs_reference_upper\": -7.593, \"stock_vs_base\": 2.2872}, {\"scenario\": \"weekly_review\", \"protection_interval\": 9, \"method\": \"lgbm_quantile\", \"target\": 0.95, \"level\": 0.82115, \"stock_value\": 60239.0, \"days_of_supply\": 7.6401, \"stock_value_vs_reference\": -10.108, \"stock_value_vs_reference_lower\": -13.335, \"stock_value_vs_reference_upper\": -6.8497, \"stock_vs_base\": 2.2264}, {\"scenario\": \"weekly_review\", \"protection_interval\": 9, \"method\": \"glm_negbin\", \"target\": 0.95, \"level\": 0.82687, \"stock_value\": 62897.0, \"days_of_supply\": 8.0146, \"stock_value_vs_reference\": -6.1422, \"stock_value_vs_reference_lower\": -8.8396, \"stock_value_vs_reference_upper\": -3.6152, \"stock_vs_base\": 2.2407}, {\"scenario\": \"weekly_review\", \"protection_interval\": 9, \"method\": \"ma_normal\", \"target\": 0.95, \"level\": 0.88764, \"stock_value\": 66773.0, \"days_of_supply\": 8.4694, \"stock_value_vs_reference\": -0.35764, \"stock_value_vs_reference_lower\": -2.825, \"stock_value_vs_reference_upper\": 2.0754, \"stock_vs_base\": null}, {\"scenario\": \"weekly_review\", \"protection_interval\": 9, \"method\": \"tsb_negbin\", \"target\": 0.95, \"level\": 0.81186, \"stock_value\": 67013.0, \"days_of_supply\": 8.597, \"stock_value_vs_reference\": 0.0, \"stock_value_vs_reference_lower\": 0.0, \"stock_value_vs_reference_upper\": 0.0, \"stock_vs_base\": 2.2081}, {\"scenario\": \"weekly_review\", \"protection_interval\": 9, \"method\": \"ma_cover\", \"target\": 0.95, \"level\": null, \"stock_value\": 73829.0, \"days_of_supply\": 9.4963, \"stock_value_vs_reference\": 10.171, \"stock_value_vs_reference_lower\": 6.763, \"stock_value_vs_reference_upper\": 13.625, \"stock_vs_base\": 2.0548}], \"notes\": [\"Intervals (_lower, _upper) are 95%, from resampling items and weeks. A difference whose interval includes zero does not rank the two.\"]}",
+   "seconds": 0.017
+  },
+  {
+   "type": "usage",
+   "input": 2,
+   "output": 1152,
+   "cache_write": 6935,
+   "cache_read": 5944,
+   "cost_usd": 0.0918,
+   "seconds": 7.959,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "type": "tool_call",
+   "name": "state_claims",
+   "input": {
+    "claims": [
+     {
+      "source": "c1",
+      "metric": "stock_at_fill_rate",
+      "method": "lgbm_negbin",
+      "part": "validation",
+      "scenario": "lead_7",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 52766
+     },
+     {
+      "source": "c1",
+      "metric": "stock_at_fill_rate",
+      "method": "lgbm_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 26227
+     },
+     {
+      "source": "c1",
+      "metric": "stock_at_fill_rate",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "lead_7",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 59776
+     },
+     {
+      "source": "c1",
+      "metric": "stock_at_fill_rate",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 30348
+     },
+     {
+      "source": "c1",
+      "metric": "days_of_supply",
+      "method": "lgbm_negbin",
+      "part": "validation",
+      "scenario": "lead_7",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 6.6
+     },
+     {
+      "source": "c1",
+      "metric": "days_of_supply",
+      "method": "lgbm_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 3.3
+     },
+     {
+      "source": "c1",
+      "metric": "days_of_supply",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "lead_7",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 7.5
+     },
+     {
+      "source": "c1",
+      "metric": "days_of_supply",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 3.8
+     },
+     {
+      "source": "c1",
+      "metric": "stock_at_fill_rate",
+      "method": "lgbm_negbin",
+      "comparator": "tsb_negbin",
+      "direction": "lower",
+      "part": "validation",
+      "scenario": "lead_7",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": -11.7,
+      "lower": -16.0,
+      "upper": -8.8
+     },
+     {
+      "source": "c1",
+      "metric": "stock_at_fill_rate",
+      "method": "lgbm_negbin",
+      "comparator": "tsb_negbin",
+      "direction": "lower",
+      "part": "validation",
+      "scenario": "default",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": -13.6,
+      "lower": -16.0,
+      "upper": -10.5
+     },
+     {
+      "source": "c1",
+      "metric": "service_level",
+      "method": "lgbm_negbin",
+      "part": "validation",
+      "scenario": "lead_7",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 0.889
+     },
+     {
+      "source": "c1",
+      "metric": "service_level",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "lead_7",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 0.899
+     }
+    ]
+   }
+  },
+  {
+   "type": "tool_result",
+   "name": "state_claims",
+   "is_error": false,
+   "text": "{\"accepted\": [{\"claim\": \"k1\", \"checked\": \"stock for the same fill rate, lgbm_negbin: 52766.0 dollars of stock at the end of a day; validation part, scenario lead_7, fill rate 0.95 [c1.55]\"}, {\"claim\": \"k2\", \"checked\": \"stock for the same fill rate, lgbm_negbin: 26227.0 dollars of stock at the end of a day; validation part, fill rate 0.95 [c1.1]\"}, {\"claim\": \"k3\", \"checked\": \"stock for the same fill rate, tsb_negbin: 59776.0 dollars of stock at the end of a day; validation part, scenario lead_7, fill rate 0.95 [c1.67]\"}, {\"claim\": \"k4\", \"checked\": \"stock for the same fill rate, tsb_negbin: 30348.0 dollars of stock at the end of a day; validation part, fill rate 0.95 [c1.13]\"}, {\"claim\": \"k5\", \"checked\": \"days of supply, lgbm_negbin: 6.6089 days; validation part, scenario lead_7, fill rate 0.95 [c1.57]\"}, {\"claim\": \"k6\", \"checked\": \"days of supply, lgbm_negbin: 3.2718 days; validation part, fill rate 0.95 [c1.3]\"}, {\"claim\": \"k7\", \"checked\": \"days of supply, tsb_negbin: 7.5359 days; validation part, scenario lead_7, fill rate 0.95 [c1.68]\"}, {\"claim\": \"k8\", \"checked\": \"days of supply, tsb_negbin: 3.8096 days; validation part, fill rate 0.95 [c1.14]\"}, {\"claim\": \"k9\", \"checked\": \"stock for the same fill rate, lgbm_negbin against tsb_negbin: -11.727 percent (95% interval -15.97 to -8.7751), lower; validation part, scenario lead_7, fill rate 0.95 [c1.56]\"}, {\"claim\": \"k10\", \"checked\": \"stock for the same fill rate, lgbm_negbin against tsb_negbin: -13.582 percent (95% interval -15.996 to -10.454), lower; validation part, fill rate 0.95 [c1.2]\"}, {\"claim\": \"k11\", \"checked\": \"service level, lgbm_negbin: 0.88903 level; validation part, scenario lead_7, fill rate 0.95 [c1.58]\"}, {\"claim\": \"k12\", \"checked\": \"service level, tsb_negbin: 0.89884 level; validation part, scenario lead_7, fill rate 0.95 [c1.69]\"}], \"next\": \"Write the answer from these claims.\"}",
+   "seconds": 0.004
+  },
+  {
+   "type": "claims",
+   "accepted": [
+    {
+     "id": "k1",
+     "record": "c1.55",
+     "stated": {
+      "source": "c1",
+      "metric": "stock_at_fill_rate",
+      "method": "lgbm_negbin",
+      "part": "validation",
+      "scenario": "lead_7",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 52766
+     },
+     "text": "stock for the same fill rate, lgbm_negbin: 52766.0 dollars of stock at the end of a day; validation part, scenario lead_7, fill rate 0.95 [c1.55]"
+    },
+    {
+     "id": "k2",
+     "record": "c1.1",
+     "stated": {
+      "source": "c1",
+      "metric": "stock_at_fill_rate",
+      "method": "lgbm_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 26227
+     },
+     "text": "stock for the same fill rate, lgbm_negbin: 26227.0 dollars of stock at the end of a day; validation part, fill rate 0.95 [c1.1]"
+    },
+    {
+     "id": "k3",
+     "record": "c1.67",
+     "stated": {
+      "source": "c1",
+      "metric": "stock_at_fill_rate",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "lead_7",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 59776
+     },
+     "text": "stock for the same fill rate, tsb_negbin: 59776.0 dollars of stock at the end of a day; validation part, scenario lead_7, fill rate 0.95 [c1.67]"
+    },
+    {
+     "id": "k4",
+     "record": "c1.13",
+     "stated": {
+      "source": "c1",
+      "metric": "stock_at_fill_rate",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 30348
+     },
+     "text": "stock for the same fill rate, tsb_negbin: 30348.0 dollars of stock at the end of a day; validation part, fill rate 0.95 [c1.13]"
+    },
+    {
+     "id": "k5",
+     "record": "c1.57",
+     "stated": {
+      "source": "c1",
+      "metric": "days_of_supply",
+      "method": "lgbm_negbin",
+      "part": "validation",
+      "scenario": "lead_7",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 6.6
+     },
+     "text": "days of supply, lgbm_negbin: 6.6089 days; validation part, scenario lead_7, fill rate 0.95 [c1.57]"
+    },
+    {
+     "id": "k6",
+     "record": "c1.3",
+     "stated": {
+      "source": "c1",
+      "metric": "days_of_supply",
+      "method": "lgbm_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 3.3
+     },
+     "text": "days of supply, lgbm_negbin: 3.2718 days; validation part, fill rate 0.95 [c1.3]"
+    },
+    {
+     "id": "k7",
+     "record": "c1.68",
+     "stated": {
+      "source": "c1",
+      "metric": "days_of_supply",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "lead_7",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 7.5
+     },
+     "text": "days of supply, tsb_negbin: 7.5359 days; validation part, scenario lead_7, fill rate 0.95 [c1.68]"
+    },
+    {
+     "id": "k8",
+     "record": "c1.14",
+     "stated": {
+      "source": "c1",
+      "metric": "days_of_supply",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 3.8
+     },
+     "text": "days of supply, tsb_negbin: 3.8096 days; validation part, fill rate 0.95 [c1.14]"
+    },
+    {
+     "id": "k9",
+     "record": "c1.56",
+     "stated": {
+      "source": "c1",
+      "metric": "stock_at_fill_rate",
+      "method": "lgbm_negbin",
+      "comparator": "tsb_negbin",
+      "direction": "lower",
+      "part": "validation",
+      "scenario": "lead_7",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": -11.7,
+      "lower": -16.0,
+      "upper": -8.8
+     },
+     "text": "stock for the same fill rate, lgbm_negbin against tsb_negbin: -11.727 percent (95% interval -15.97 to -8.7751), lower; validation part, scenario lead_7, fill rate 0.95 [c1.56]"
+    },
+    {
+     "id": "k10",
+     "record": "c1.2",
+     "stated": {
+      "source": "c1",
+      "metric": "stock_at_fill_rate",
+      "method": "lgbm_negbin",
+      "comparator": "tsb_negbin",
+      "direction": "lower",
+      "part": "validation",
+      "scenario": "default",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": -13.6,
+      "lower": -16.0,
+      "upper": -10.5
+     },
+     "text": "stock for the same fill rate, lgbm_negbin against tsb_negbin: -13.582 percent (95% interval -15.996 to -10.454), lower; validation part, fill rate 0.95 [c1.2]"
+    },
+    {
+     "id": "k11",
+     "record": "c1.58",
+     "stated": {
+      "source": "c1",
+      "metric": "service_level",
+      "method": "lgbm_negbin",
+      "part": "validation",
+      "scenario": "lead_7",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 0.889
+     },
+     "text": "service level, lgbm_negbin: 0.88903 level; validation part, scenario lead_7, fill rate 0.95 [c1.58]"
+    },
+    {
+     "id": "k12",
+     "record": "c1.69",
+     "stated": {
+      "source": "c1",
+      "metric": "service_level",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "lead_7",
+      "target": {
+       "fill_rate": 0.95
+      },
+      "estimate": 0.899
+     },
+     "text": "service level, tsb_negbin: 0.89884 level; validation part, scenario lead_7, fill rate 0.95 [c1.69]"
+    }
+   ],
+   "rejected": [],
+   "withdrawn": []
+  },
+  {
+   "type": "usage",
+   "input": 2,
+   "output": 907,
+   "cache_write": 2158,
+   "cache_read": 12879,
+   "cost_usd": 0.1233,
+   "seconds": 8.298,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "type": "text",
+   "text": "**Short answer:** With a 7-day lead time, a 95% fill rate needs about twice the stock it needs at 2 days, whichever method you use. LightGBM still beats TSB: at 7 days it needs about 12% less stock for the same 95% fill rate.\n\n**Stock for a 95% fill rate, all 1,437 items, validation part**\n\n| Method | Lead 2 days (now) | Lead 7 days |\n|---|---|---|\n| LightGBM (lgbm_negbin) | $26,227 (3.3 days of supply) | $52,766 (6.6 days) |\n| TSB (tsb_negbin, the reference) | $30,348 (3.8 days) | $59,776 (7.5 days) |\n\nThe dollar figures are the value of stock on hand at the end of an average day. I worked out the \"about twice\" by dividing the 7-day figures by the 2-day figures.\n\n**LightGBM against TSB at the same 95% fill rate:**\n- **At 7 days:** LightGBM needs 11.7% less stock (95% interval 8.8% to 16.0% less).\n- **At 2 days:** LightGBM needs 13.6% less stock (interval 10.5% to 16.0% less).\n\nNeither interval includes zero, so LightGBM's lead holds up with the longer lead time.\n\n**Service levels at 7 days:** To reach a 95% fill rate, set LightGBM's quantile at about 0.89 and TSB's at about 0.90. The service level is not the fill rate, so don't set it to 0.95.\n\n**Caveats**\n- **These are store-wide results.** The repository reran the whole backtest with a 7-day lead time and stored the results. But the per-item forecasts, simulations and level recommendations I can reach are still for the 2-day lead time. To get order-up-to levels per item at 7 days, run `invopt backtest --scenario lead_7`.\n- **The intervals don't cover everything.** They cover which items and weeks were sampled, but not variation from refitting the models or a different year. LightGBM's lead is wide enough that this shouldn't change the conclusion.\n- **Test-period results stay locked.** All figures are from the validation part (2015-04-27 to 2016-02-28)."
+  },
+  {
+   "type": "check",
+   "untraced_numbers": [],
+   "claims_checked": 12,
+   "claims_withdrawn": 0,
+   "withdrawn_figures": []
+  }
+ ]
+}

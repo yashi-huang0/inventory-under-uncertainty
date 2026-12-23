@@ -1,0 +1,227 @@
+# Default experiment settings. Copy this file to try other scenarios.
+
+data:
+  raw_dir: data/raw        # where the M5 CSV files live
+  synthetic_dir: data/synthetic   # where `invopt synthetic` writes; read with `--synthetic`
+  store_id: CA_1
+  cat_id: FOODS            # set to null to keep every category in the store
+
+simulation:
+  test_days: 84            # held-out days replayed by the simulator
+  lead_time: 2             # days between placing an order and receiving it
+  review_period: 1         # days between ordering decisions
+
+costs:                          # scenario settings: M5 has no cost data. A lost unit costs 20 times
+                                # a day of holding it, which puts the cheapest service level inside
+                                # the sweep (chosen on validation). `invopt frontier` covers 4 to 300
+  holding_rate_per_day: 0.015   # holding cost per unit per day, as a fraction of unit price:
+                                # capital, space and shrink of food
+  stockout_margin: 0.30         # lost margin per unit of unmet demand, as a fraction of unit price
+
+forecast:
+  window_days: 56                           # history used by the empirical-quantile baseline
+  ma_window_days: 28                        # days averaged by the moving-average baselines
+  error_window_days: 91                     # recent forecasts, or days, behind each spread estimate
+  smoothing_alpha: 0.1                      # Croston and TSB: demand size (and Croston's interval)
+  smoothing_beta: 0.1                       # TSB: probability of a sale
+  weekday_index_weeks: 52                   # history behind the department weekday index
+  service_levels: [0.70, 0.75, 0.80, 0.85, 0.90, 0.95]  # target quantiles swept to trace the frontier
+  ml_train_days: 728                        # days of windows a machine learning model is fitted on
+  ml_seed: 0                                # random seed of the machine learning models
+  ml_threads: null                          # threads per model; null leaves it to the library
+  conformal_window_days: 91                 # days of a method's own scores behind a conformal shift
+  conformal_gamma: 0.005                    # adaptive variant: step of the level after each outcome
+  cover_factors: [0.75, 1.0, 1.25, 1.5, 2.0, 3.0]  # days-of-cover rule: multiples of mean demand
+                                            # over the protection interval, one per service level
+
+backtest:
+  n_folds: 6               # validation folds, all before the last `simulation.test_days` days
+  fold_days: 28            # test days per fold
+  step_days: 56            # days between fold starts; 28 would make the folds contiguous
+  min_train_days: 364      # history required before the first fold
+  warmup_days: 2           # days at the start of each fold left out of cost and service metrics
+  methods:                 # names from invopt.forecast.FACTORIES
+    - empirical_quantile
+    - seasonal_naive
+    - ma_normal
+    - ma_normal_rmse
+    - ma_poisson
+    - ma_negbin
+    - ma_negbin_weekday
+    - croston_negbin
+    - tsb_negbin
+  ml_methods:              # added by `invopt backtest --ml`; each is fitted once per fold
+    - ridge_negbin
+    - lasso_negbin
+    - glm_negbin
+    - rf_negbin
+    - mlp_negbin
+    - lgbm_negbin
+    - xgb_negbin
+    - lgbm_quantile
+    - xgb_quantile
+  conformal_methods:       # added by `invopt backtest --conformal`; names from CONFORMAL_METHODS
+    - tsb_negbin_conformal_scaled
+    - lgbm_quantile_conformal_scaled
+    - xgb_quantile_conformal_scaled
+  rule_methods:            # ordering rules with no demand distribution; names from RULE_METHODS.
+    - ma_cover             # Scored as decisions only, and left out of `invopt compare`
+
+scenarios:                 # `invopt backtest --scenario NAME`: the same run with other settings of
+  lead_1:                  # `simulation`, written to reports/scenarios/NAME. The warm-up is the
+    lead_time: 1           # lead time. Models are fitted anew, with the tuned hyperparameters
+  lead_3:
+    lead_time: 3
+  lead_7:
+    lead_time: 7
+  weekly_review:
+    review_period: 7
+
+stores:                    # `--store NAME` on backtest, compare, frontier and constrained: the
+                           # same command on another store, written to stores/NAME under the
+                           # reports folder. A check with every procedure frozen: the features,
+                           # the tuned hyperparameters, the costs, the level rule, the rules and
+                           # the limits are those of `data.store_id`. Nothing is tuned or chosen
+                           # on these stores. `invopt stores` sets them next to the first store
+  check: [TX_1, WI_1]      # the stores of the check, one from each other state
+  methods: [tsb_negbin]    # the reduced comparison: the `backtest.methods` of such a run
+  ml_methods: [lgbm_negbin]  # and its `backtest.ml_methods`; no conformal method and no rule
+
+tuning:                    # `invopt tune`: random search on the train and validation parts
+  n_trials: 8              # settings tried per method, the default included
+  seed: 0
+  params_file: configs/ml_tuned.yaml   # the best settings; read by every other command
+
+compare:                   # `invopt compare`: confidence intervals by a two-way block bootstrap
+  reference: tsb_negbin    # the method every other one is compared with
+  n_boot: 2000             # replicates; each draws items and 7-day blocks with replacement
+  seed: 0
+  confidence: 0.95
+  fill_rates: [0.90, 0.95] # methods are also compared at these fill rates; the figure shows the last
+
+frontier:                  # `invopt frontier`: cost against service, from the same totals as
+                           # `invopt compare`, with its reference, replicates and fill rates
+  grid: [0.84, 0.97]       # fill rates of the curves, in steps of 0.01
+  cost_ratios: [4, 9, 19, 30, 50, 100, 300]  # cost of a lost unit over holding a unit for a day
+  segment_level: 0.85      # demand patterns are compared at the fill rate the reference
+                           # reaches in the pattern at this service level
+  level_ratios: [4, 6, 9, 13, 19, 25, 30, 40, 50, 70, 100, 150, 300]  # cost ratios at which the
+                           # level each method takes is set against the newsvendor rule and
+                           # against `ratio / (ratio + protection interval)`, in every scenario
+  fine_levels: [0.50, 0.99]  # service fixed in advance: the level that reaches a fill rate
+                           # of `compare.fill_rates` on validation, kept for the test period.
+                           # Besides the sweep of the backtest, the forecasts that `invopt
+                           # constrained` stored (`capacity.methods`) are replayed with no
+                           # limit at every stored level in this span. Nothing is fitted
+  highlight:               # the methods of the short tables and of the panels
+    - ma_cover
+    - ma_normal
+    - tsb_negbin
+    - glm_negbin
+    - lgbm_negbin
+    - lgbm_quantile
+
+capacity:                  # `invopt constrained`: ordering under a limit the items share.
+                           # M5 records no capacity, so the limit is a scenario setting
+  limits: [units, value]   # what a limit on the orders of a day counts: units, or their
+                           # value. In value the common level is already the best rule
+  thetas: [1.4, 1.25, 1.1, 1.0, 0.9]  # the limit, over what the reference method orders on an
+                           # average day of the validation part with no limit
+  methods:                 # forecasts replayed. They are stored on a grid of levels, so
+    - tsb_negbin           # only methods that give any level from one fit: the ones
+    - lgbm_negbin          # with a negative binomial
+  arms: [pro_rata, common_level, marginal]  # names from invopt.policy.allocate.ARMS
+  level: null              # service level with no limit; null is the cost ratio over
+                           # (cost ratio + protection interval), for a daily review
+  level_step: 0.01         # quantile levels stored: from this step to one minus it
+  segment_theta: 1.0       # the limit at which reports/constrained.md shows which items go short
+  program:                 # `invopt constrained --program`: orders planned over several days by
+                           # a linear program over scenarios of demand, solved again each day
+    limit: units           # the kind of limit it is run under
+    thetas: [1.1, 1.0, 0.9]  # the limits it is run at; it is also run with no limit
+    look_ahead: 2          # days of demand planned beyond the protection interval
+    scenarios: 20          # scenarios of demand per plan
+    ranks: same            # how the days of a scenario hang together: `same` is one level
+                           # for all days, `history` the ranks of the item's own past weeks
+    foresight: true        # also solve the perfect-foresight program at those limits: the bound
+    workers: 1             # program runs side by side, each in a process of its own
+
+censored:                  # `invopt censored`: the backtest as a closed loop. Each forecast is made
+                           # on its day, from what the forecaster's own orders let the store sell
+  methods:                 # forecasters that read past demand only: no calendar and no price,
+    - tsb_negbin           # since the arms that leave days out move the rows of an item
+    - ma_negbin
+  arms:                    # names from invopt.forecast.censored.ARMS: what a forecaster is
+    - oracle               # shown of the days simulated and how it reads it. `oracle` is shown
+    - naive                # the demand: it is the backtest, and the benchmark the other arms
+    - skip                 # are read against. `naive` takes its sales as demand; `skip` and
+    - skip_empty           # `skip_empty` leave days out
+    - floor                # sales as demand, and a level of at least one unit for an item
+                           # that has sold before
+    - impute               # a day that sold out counts as "at least the sales": its expected
+    - moments              # demand under the method's own negative binomial; `moments` adds
+                           # the variance of that demand to the method's spread
+    - impute_floor         # the two together
+    - moments_floor
+    - oracle_floor         # the floor with the demand shown: what the floor does by itself
+  ml_methods:              # added by `invopt censored --ml`: machine learning methods that
+    - lgbm_negbin          # forecast the mean. Each is fitted once per run, on the days
+                           # before the period, and forecasts each day from the features
+                           # of the record; it is not fitted again on what it sold
+  ml_arms:                 # their arms: those that leave every row of the record on its
+    - oracle               # own day, since the features read the calendar and the price
+    - naive                # by date
+    - floor
+    - oracle_floor
+  service_levels: [0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 0.97, 0.98, 0.99]  # the sweep of these
+                           # runs; null is `forecast.service_levels`. It goes higher than the
+                           # backtest, since an arm fed its own sales falls short of its level
+  part_level: null         # service level of the table by stretch of the period; null is the
+                           # level of the sweep nearest to cost ratio / (cost ratio + interval)
+  workers: 1               # runs side by side, each in a process of its own
+
+m5:                        # `invopt m5 --ml`: the daily LightGBM of the side evaluation
+  max_rows: 1000000        # training rows per model; beyond it series are drawn at random
+  quantile_train_days: null  # days of origins behind the quantile models; null is all of them.
+                           # The point model uses `forecast.ml_train_days`
+
+agent:                     # `invopt agent --ask` and the chat of `invopt app`: the model that
+                           # chooses the tools. The rule (`--item`) and the replay use none
+  model: claude-opus-5-5   # the model id
+  effort: medium           # how much the model thinks: low, medium, high, xhigh, max
+  max_tokens: 16000        # ceiling on one response
+  max_rounds: 12           # model calls allowed for one request
+  budget_usd: 1.00         # a session stops before a model call once it has cost this much
+                           # (checked between calls: the call that crosses it is paid for)
+  validate_claims: true    # the model states each figure as a claim (metric, method, part,
+                           # scenario, target, interval, source) and code checks it against
+                           # the tool result; false is the agent without the validator
+  max_repairs: 1           # times per request that failed claims go back to the model; a
+                           # claim that fails after that is withdrawn
+  fallbacks: true          # a request the model declines for policy reasons is rerun by the
+                           # API on a fallback model
+  prices:                  # dollars per million tokens of the model, for the cost counter
+    input: 4.0
+    output: 20.0
+    cache_write: 5.0
+    cache_read: 0.2
+
+serving:                   # `invopt train`, `predict`, `replenish`, `monitor`: one model kept on
+                           # disk and used with no fit. A demonstration on synthetic data or
+                           # on a replay of the record, not a deployed system
+  model: lgbm_negbin       # the method `invopt train` fits: a LightGBM model of the mean,
+                           # the only kind that is kept (as LightGBM's text format)
+  model_dir: models        # where bundles are kept, one folder each. With `--synthetic`
+                           # they go under the synthetic reports instead
+  window_days: 28          # monitor: days before the date. replenish without a stock file:
+                           # days replayed before the date to arrive at a stock
+  drift_warn: 0.20         # monitor: change of mean daily units, or of the share of zero
+                           # item-days, against the training window that gives a warning
+  drift_fail: 0.50         # and the change that fails the report (both relative)
+  bias_warn: 0.20          # monitor: forecast over sales in the window, less one, that warns
+  coverage_warn: 0.05      # monitor: shortfall of coverage below a service level that warns
+  empty_shelf_warn: 0.30   # monitor: share of item-days of the replay that end with an
+                           # empty shelf that warns
+
+output:
+  reports_dir: reports

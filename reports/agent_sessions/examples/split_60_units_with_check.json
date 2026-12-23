@@ -1,0 +1,496 @@
+{
+ "case": "F23",
+ "system": "agent_validated",
+ "run": 1,
+ "case_hash": "d6de4b7195b1db21",
+ "version": 2,
+ "started": "2026-12-17T05:33:42+00:00",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "commit": "2f59794",
+ "uncommitted_code": true,
+ "config_hash": "c93e2a7fe4373747",
+ "prompt_hash": "96e09b2d64518c6e",
+ "test_unlocked": false,
+ "tokens": {
+  "input": 10,
+  "output": 2339,
+  "cache_write": 7673,
+  "cache_read": 41377
+ },
+ "cost_usd": 0.0935,
+ "budget_usd": 1.0,
+ "over_budget_usd": 0.0,
+ "validate_claims": true,
+ "claims_checked": 8,
+ "claims_withdrawn": 0,
+ "events": [
+  {
+   "type": "user",
+   "text": "I look after three items. Stock on hand plus on order is 20 units of FOODS_3_090, none of FOODS_3_120 and 15 of FOODS_3_252. Today I may order 60 units in all. How do I split them?"
+  },
+  {
+   "type": "usage",
+   "input": 4,
+   "output": 290,
+   "cache_write": 145,
+   "cache_read": 7980,
+   "cost_usd": 0.0081,
+   "seconds": 2.891,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "type": "tool_call",
+   "name": "list_methods",
+   "input": {}
+  },
+  {
+   "type": "tool_result",
+   "name": "list_methods",
+   "is_error": false,
+   "text": "{\"methods\": [{\"method\": \"empirical_quantile\", \"label\": \"Empirical quantile\", \"family\": \"Classical baseline\", \"how\": \"Quantile of the item's own 3-day totals over the last 56 days.\", \"stored_forecast\": false}, {\"method\": \"seasonal_naive\", \"label\": \"Seasonal naive, own errors\", \"family\": \"Classical baseline\", \"how\": \"Same days one week earlier, spread from its own past errors.\", \"stored_forecast\": false}, {\"method\": \"ma_normal\", \"label\": \"Moving average, textbook normal\", \"family\": \"Classical baseline\", \"how\": \"28-day moving average with the textbook normal safety stock.\", \"stored_forecast\": false}, {\"method\": \"ma_normal_rmse\", \"label\": \"Moving average, normal on own errors\", \"family\": \"Classical baseline\", \"how\": \"28-day moving average, normal spread from its own past errors.\", \"stored_forecast\": false}, {\"method\": \"ma_poisson\", \"label\": \"Moving average, Poisson\", \"family\": \"Classical baseline\", \"how\": \"28-day moving average as the mean of a Poisson count.\", \"stored_forecast\": false}, {\"method\": \"ma_negbin\", \"label\": \"Moving average, negative binomial\", \"family\": \"Classical baseline\", \"how\": \"28-day moving average as the mean of a negative binomial count.\", \"stored_forecast\": false}, {\"method\": \"ma_negbin_weekday\", \"label\": \"Moving average, neg. binomial, weekday index\", \"family\": \"Classical baseline\", \"how\": \"The same with the department's weekday pattern.\", \"stored_forecast\": false}, {\"method\": \"croston_negbin\", \"label\": \"Croston, negative binomial\", \"family\": \"Classical baseline\", \"how\": \"Croston's method for intermittent demand, negative binomial spread.\", \"stored_forecast\": false}, {\"method\": \"tsb_negbin\", \"label\": \"TSB, negative binomial\", \"family\": \"Classical baseline\", \"how\": \"TSB (Teunter, Syntetos, Babai): a smoothed chance of a sale times a smoothed size, negative binomial spread. The best classical baseline here.\", \"stored_forecast\": true}, {\"method\": \"tsb_negbin_conformal_scaled\", \"label\": \"TSB, negative binomial + conformal, scaled\", \"family\": \"Conformal calibration of a method\", \"how\": \"tsb_negbin with its quantiles shifted by its own recent misses (scaled).\", \"stored_forecast\": false}, {\"method\": \"ridge_negbin\", \"label\": \"Ridge regression, negative binomial\", \"family\": \"Machine learning: mean, then negative binomial\", \"how\": \"Ridge regression on the shared feature table, pooled over items.\", \"stored_forecast\": false}, {\"method\": \"lasso_negbin\", \"label\": \"Lasso regression, negative binomial\", \"family\": \"Machine learning: mean, then negative binomial\", \"how\": \"Lasso regression on the shared feature table, pooled over items.\", \"stored_forecast\": false}, {\"method\": \"glm_negbin\", \"label\": \"Poisson regression, negative binomial\", \"family\": \"Machine learning: mean, then negative binomial\", \"how\": \"Poisson regression on the shared feature table, pooled over items.\", \"stored_forecast\": false}, {\"method\": \"rf_negbin\", \"label\": \"Random forest, negative binomial\", \"family\": \"Machine learning: mean, then negative binomial\", \"how\": \"Random forest on the shared feature table, pooled over items.\", \"stored_forecast\": false}, {\"method\": \"mlp_negbin\", \"label\": \"Neural network, negative binomial\", \"family\": \"Machine learning: mean, then negative binomial\", \"how\": \"Neural network on the shared feature table, pooled over items.\", \"stored_forecast\": false}, {\"method\": \"lgbm_negbin\", \"label\": \"LightGBM, negative binomial\", \"family\": \"Machine learning: mean, then negative binomial\", \"how\": \"LightGBM forecast of the mean, negative binomial on its own errors.\", \"stored_forecast\": true}, {\"method\": \"xgb_negbin\", \"label\": \"XGBoost, negative binomial\", \"family\": \"Machine learning: mean, then negative binomial\", \"how\": \"XGBoost forecast of the mean, negative binomial on its own errors.\", \"stored_forecast\": false}, {\"method\": \"lgbm_quantile\", \"label\": \"LightGBM, pinball loss\", \"family\": \"Machine learning: pinball loss\", \"how\": \"LightGBM trained on the pinball loss, one model per level.\", \"stored_forecast\": false}, {\"method\": \"lgbm_quantile_conformal_scaled\", \"label\": \"LightGBM, pinball loss + conformal, scaled\", \"family\": \"Conformal calibration of a method\", \"how\": \"lgbm_quantile with its quantiles shifted by its own recent misses (scaled).\", \"stored_forecast\": false}, {\"method\": \"xgb_quantile\", \"label\": \"XGBoost, pinball loss\", \"family\": \"Machine learning: pinball loss\", \"how\": \"XGBoost trained on the pinball loss, one model per level.\", \"stored_forecast\": false}, {\"method\": \"xgb_quantile_conformal_scaled\", \"label\": \"XGBoost, pinball loss + conformal, scaled\", \"family\": \"Conformal calibration of a method\", \"how\": \"xgb_quantile with its quantiles shifted by its own recent misses (scaled).\", \"stored_forecast\": false}, {\"method\": \"ma_cover\", \"label\": \"ma_cover\", \"family\": \"Ordering rule, no forecast\", \"how\": \"No forecast: a fixed multiple of mean demand for every item. Its six slots are multiples (0.75 to 3.0), not service levels.\", \"stored_forecast\": false}], \"counts\": {\"all\": 22, \"forecasting_methods\": 21, \"ordering_rules\": 1, \"with_a_stored_forecast\": 2}, \"reference\": \"tsb_negbin\", \"notes\": [\"Every method has stored scores (score_methods, compare_methods).\", \"get_forecast, simulate_item, recommend_level and optimize_allocation need a stored forecast: only methods with stored_forecast true.\", \"A forecast is of total demand over 3 days: lead time 2 plus review period 1.\"]}",
+   "seconds": 0.002
+  },
+  {
+   "type": "tool_call",
+   "name": "profile_item",
+   "input": {
+    "item_id": "FOODS_3_090"
+   }
+  },
+  {
+   "type": "tool_result",
+   "name": "profile_item",
+   "is_error": false,
+   "text": "{\"item_id\": \"FOODS_3_090\", \"department\": \"FOODS_3\", \"data_until\": \"2016-02-28\", \"first_sale\": \"2011-01-29\", \"days_on_sale\": 1857, \"units_per_day\": {\"since_first_sale\": 66.92, \"last_364_days\": 49.09, \"last_28_days\": 50.14}, \"zero_days_pct\": 25.3, \"variance_to_mean\": 51.24, \"demand_class\": {\"daily\": \"intermittent\", \"3_day_totals\": \"smooth\", \"weekly_totals\": \"smooth\"}, \"weekday_index_last_364_days\": {\"Monday\": 0.85, \"Tuesday\": 0.72, \"Wednesday\": 0.83, \"Thursday\": 0.82, \"Friday\": 1.16, \"Saturday\": 1.4, \"Sunday\": 1.22}, \"price\": {\"latest\": 1.6, \"lowest_last_364_days\": 1.48, \"highest_last_364_days\": 1.6, \"changes_since_first_sale\": 15}, \"flagged_zero_runs\": {\"share_of_days_pct\": 24.1, \"runs\": 9, \"longest_days\": 227, \"latest\": {\"start\": \"2015-12-04\", \"days\": 34, \"still_running_at_data_end\": false}}, \"notes\": [\"A flagged zero run is a run of days without a sale that is too long to be chance at the item's own rate. It may be a stockout or a delisting; M5 does not say. Demand in such a run may be understated.\", \"A weekday index of 1.0 is the item's average day.\"]}",
+   "seconds": 0.557
+  },
+  {
+   "type": "tool_call",
+   "name": "profile_item",
+   "input": {
+    "item_id": "FOODS_3_120"
+   }
+  },
+  {
+   "type": "tool_result",
+   "name": "profile_item",
+   "is_error": false,
+   "text": "{\"item_id\": \"FOODS_3_120\", \"department\": \"FOODS_3\", \"data_until\": \"2016-02-28\", \"first_sale\": \"2012-01-31\", \"days_on_sale\": 1490, \"units_per_day\": {\"since_first_sale\": 40.36, \"last_364_days\": 40.8, \"last_28_days\": 43.32}, \"zero_days_pct\": 18.8, \"variance_to_mean\": 26.8, \"demand_class\": {\"daily\": \"smooth\", \"3_day_totals\": \"smooth\", \"weekly_totals\": \"smooth\"}, \"weekday_index_last_364_days\": {\"Monday\": 0.94, \"Tuesday\": 0.87, \"Wednesday\": 0.86, \"Thursday\": 0.77, \"Friday\": 0.96, \"Saturday\": 1.31, \"Sunday\": 1.3}, \"price\": {\"latest\": 4.98, \"lowest_last_364_days\": 4.98, \"highest_last_364_days\": 4.98, \"changes_since_first_sale\": 0}, \"flagged_zero_runs\": {\"share_of_days_pct\": 11.4, \"runs\": 4, \"longest_days\": 116, \"latest\": {\"start\": \"2014-02-07\", \"days\": 24, \"still_running_at_data_end\": false}}, \"notes\": [\"A flagged zero run is a run of days without a sale that is too long to be chance at the item's own rate. It may be a stockout or a delisting; M5 does not say. Demand in such a run may be understated.\", \"A weekday index of 1.0 is the item's average day.\"]}",
+   "seconds": 0.002
+  },
+  {
+   "type": "tool_call",
+   "name": "profile_item",
+   "input": {
+    "item_id": "FOODS_3_252"
+   }
+  },
+  {
+   "type": "tool_result",
+   "name": "profile_item",
+   "is_error": false,
+   "text": "{\"item_id\": \"FOODS_3_252\", \"department\": \"FOODS_3\", \"data_until\": \"2016-02-28\", \"first_sale\": \"2011-01-29\", \"days_on_sale\": 1857, \"units_per_day\": {\"since_first_sale\": 39.31, \"last_364_days\": 39.62, \"last_28_days\": 35.54}, \"zero_days_pct\": 0.3, \"variance_to_mean\": 9.02, \"demand_class\": {\"daily\": \"smooth\", \"3_day_totals\": \"smooth\", \"weekly_totals\": \"smooth\"}, \"weekday_index_last_364_days\": {\"Monday\": 0.84, \"Tuesday\": 0.72, \"Wednesday\": 0.76, \"Thursday\": 0.77, \"Friday\": 1.04, \"Saturday\": 1.43, \"Sunday\": 1.43}, \"price\": {\"latest\": 1.58, \"lowest_last_364_days\": 1.58, \"highest_last_364_days\": 1.58, \"changes_since_first_sale\": 1}, \"flagged_zero_runs\": {\"share_of_days_pct\": 0.0, \"runs\": 0, \"longest_days\": 1, \"latest\": null}, \"notes\": [\"A flagged zero run is a run of days without a sale that is too long to be chance at the item's own rate. It may be a stockout or a delisting; M5 does not say. Demand in such a run may be understated.\", \"A weekday index of 1.0 is the item's average day.\"]}",
+   "seconds": 0.002
+  },
+  {
+   "type": "usage",
+   "input": 2,
+   "output": 164,
+   "cache_write": 3941,
+   "cache_read": 8125,
+   "cost_usd": 0.0328,
+   "seconds": 1.968,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "type": "tool_call",
+   "name": "optimize_allocation",
+   "input": {
+    "method": "tsb_negbin",
+    "limit_in": "units",
+    "amount": 60,
+    "stock": {
+     "FOODS_3_090": 20,
+     "FOODS_3_120": 0,
+     "FOODS_3_252": 15
+    }
+   }
+  },
+  {
+   "type": "tool_result",
+   "name": "optimize_allocation",
+   "is_error": false,
+   "text": "{\"cite\": {\"call\": \"c1\", \"figures\": 11, \"metrics\": [\"units_ordered\", \"units_wanted\", \"value_ordered\", \"value_wanted\", \"limit_used\", \"order_units\", \"wanted_units\"], \"claims_like\": [{\"source\": \"c1\", \"metric\": \"units_ordered\", \"method\": \"tsb_negbin\", \"part\": \"validation\", \"scenario\": \"default\", \"target\": {\"limit\": \"units\", \"amount\": 60.0, \"arm\": \"marginal\", \"date\": \"2016-02-28\", \"stock\": \"given\"}}, {\"source\": \"c1\", \"metric\": \"order_units\", \"method\": \"tsb_negbin\", \"part\": \"validation\", \"scenario\": \"default\", \"target\": {\"limit\": \"units\", \"amount\": 60.0, \"arm\": \"marginal\", \"date\": \"2016-02-28\", \"stock\": \"given\", \"item\": \"FOODS_3_090\"}}]}, \"method\": \"tsb_negbin\", \"rule\": \"marginal\", \"rule_is\": \"marginal analysis: the units with the highest expected gain per unit of the limit come first\", \"part\": \"validation\", \"day\": \"2016-02-28\", \"limit\": {\"counted_in\": \"units\", \"stated_as\": \"amount\", \"per_day\": 60.0, \"unit\": \"units a day\"}, \"level_with_no_limit\": 0.8696, \"stock_from\": \"given\", \"items\": 3, \"totals\": {\"units_wanted\": 554, \"units_ordered\": 60, \"units_cut\": 494, \"value_wanted\": 1479.82, \"value_ordered\": 298.8, \"limit_used_pct\": 100.0, \"limit_binds\": true, \"items_with_an_order\": 1, \"items_cut\": 3}, \"orders_shown\": \"the 3 items with the largest cut, then the largest order\", \"orders\": [{\"item_id\": \"FOODS_3_090\", \"stock_position_units\": 20, \"wanted_units\": 245, \"order_units\": 0, \"price\": 1.48}, {\"item_id\": \"FOODS_3_120\", \"stock_position_units\": 0, \"wanted_units\": 185, \"order_units\": 60, \"price\": 4.98}, {\"item_id\": \"FOODS_3_252\", \"stock_position_units\": 15, \"wanted_units\": 124, \"order_units\": 0, \"price\": 1.58}], \"notes\": [\"wanted is what an item orders with no limit: up to its forecast quantile at the level with no limit, less its stock on hand and on order. order is what the rule leaves of it. Orders are whole units.\", \"The stock positions are the ones given. Only these items share the limit.\", \"Value is at the latest price on record before the part, which is the price the rule may use.\", \"These are the orders of one day, not a result over a period: no cost, no fill rate and no interval. What a rule costs over the part is in portfolio_results, topics 'shared_limit' and 'shared_limit_runs', for the limits that were run.\", \"The stored forecasts are for a lead time of 2 days and a review every 1 day(s). No limit was run under another lead time.\"]}",
+   "seconds": 0.006
+  },
+  {
+   "type": "usage",
+   "input": 2,
+   "output": 1098,
+   "cache_write": 1140,
+   "cache_read": 12066,
+   "cost_usd": 0.0628,
+   "seconds": 7.906,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "type": "tool_call",
+   "name": "verify_recommendation",
+   "input": {
+    "method": "tsb_negbin",
+    "orders": {
+     "FOODS_3_090": 0,
+     "FOODS_3_120": 60,
+     "FOODS_3_252": 0
+    },
+    "limit_in": "units",
+    "amount": 60,
+    "part": "validation",
+    "scenario": "default"
+   }
+  },
+  {
+   "type": "tool_result",
+   "name": "verify_recommendation",
+   "is_error": false,
+   "text": "{\"can_be_carried_out\": true, \"checks\": [{\"check\": \"part\", \"ok\": true, \"detail\": \"The validation part may be read.\"}, {\"check\": \"scenario\", \"ok\": true, \"detail\": \"The default scenario (lead time 2 days, review every 1 day(s)). The stored forecasts and every run under a limit are of this scenario.\"}, {\"check\": \"method\", \"ok\": true, \"detail\": \"tsb_negbin is scored and has a stored forecast.\"}, {\"check\": \"orders\", \"ok\": true, \"detail\": \"3 orders, each a whole number of units and none below zero.\"}, {\"check\": \"limit\", \"ok\": true, \"detail\": \"The orders take 60.0 of a limit of 60.0 units a day.\"}], \"limit\": {\"counted_in\": \"units\", \"stated_as\": \"amount\", \"per_day\": 60.0, \"used\": 60.0, \"used_pct\": 100.0, \"unit\": \"units a day\"}, \"notes\": [\"A check that passes says the recommendation can be carried out with what the repository holds: a part that may be read, a scenario that was run, a method with a stored forecast, whole orders, a limit that is kept. It does not say that the recommendation is a good one.\", \"A check that could not be made counts as not passed, and its detail says why.\", \"Orders are not set against stock: an order above what an item wants at its level is not flagged. optimize_allocation gives the orders of a rule.\"]}",
+   "seconds": 0.0
+  },
+  {
+   "type": "tool_call",
+   "name": "state_claims",
+   "input": {
+    "claims": [
+     {
+      "source": "c1",
+      "metric": "order_units",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 60,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given",
+       "item": "FOODS_3_120"
+      }
+     },
+     {
+      "source": "c1",
+      "metric": "order_units",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 0,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given",
+       "item": "FOODS_3_090"
+      }
+     },
+     {
+      "source": "c1",
+      "metric": "order_units",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 0,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given",
+       "item": "FOODS_3_252"
+      }
+     },
+     {
+      "source": "c1",
+      "metric": "wanted_units",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 185,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given",
+       "item": "FOODS_3_120"
+      }
+     },
+     {
+      "source": "c1",
+      "metric": "wanted_units",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 245,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given",
+       "item": "FOODS_3_090"
+      }
+     },
+     {
+      "source": "c1",
+      "metric": "wanted_units",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 124,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given",
+       "item": "FOODS_3_252"
+      }
+     },
+     {
+      "source": "c1",
+      "metric": "units_wanted",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 554,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given"
+      }
+     },
+     {
+      "source": "c1",
+      "metric": "value_ordered",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 298.8,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "tool_result",
+   "name": "state_claims",
+   "is_error": false,
+   "text": "{\"accepted\": [{\"claim\": \"k1\", \"checked\": \"units of one item to order on the day, tsb_negbin: 60 units; validation part, amount 60.0, arm marginal, date 2016-02-28, item FOODS_3_120, limit units, stock given [c1.8]\"}, {\"claim\": \"k2\", \"checked\": \"units of one item to order on the day, tsb_negbin: 0 units; validation part, amount 60.0, arm marginal, date 2016-02-28, item FOODS_3_090, limit units, stock given [c1.6]\"}, {\"claim\": \"k3\", \"checked\": \"units of one item to order on the day, tsb_negbin: 0 units; validation part, amount 60.0, arm marginal, date 2016-02-28, item FOODS_3_252, limit units, stock given [c1.10]\"}, {\"claim\": \"k4\", \"checked\": \"units of one item wanted on the day with no limit, tsb_negbin: 185 units; validation part, amount 60.0, arm marginal, date 2016-02-28, item FOODS_3_120, limit units, stock given [c1.9]\"}, {\"claim\": \"k5\", \"checked\": \"units of one item wanted on the day with no limit, tsb_negbin: 245 units; validation part, amount 60.0, arm marginal, date 2016-02-28, item FOODS_3_090, limit units, stock given [c1.7]\"}, {\"claim\": \"k6\", \"checked\": \"units of one item wanted on the day with no limit, tsb_negbin: 124 units; validation part, amount 60.0, arm marginal, date 2016-02-28, item FOODS_3_252, limit units, stock given [c1.11]\"}, {\"claim\": \"k7\", \"checked\": \"units wanted on the day with no limit, all items that share the limit, tsb_negbin: 554 units; validation part, amount 60.0, arm marginal, date 2016-02-28, limit units, stock given [c1.2]\"}, {\"claim\": \"k8\", \"checked\": \"value of the orders of the day, tsb_negbin: 298.8 dollars; validation part, amount 60.0, arm marginal, date 2016-02-28, limit units, stock given [c1.3]\"}], \"next\": \"Write the answer from these claims.\"}",
+   "seconds": 0.0
+  },
+  {
+   "type": "claims",
+   "accepted": [
+    {
+     "id": "k1",
+     "record": "c1.8",
+     "stated": {
+      "source": "c1",
+      "metric": "order_units",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 60,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given",
+       "item": "FOODS_3_120"
+      }
+     },
+     "text": "units of one item to order on the day, tsb_negbin: 60 units; validation part, amount 60.0, arm marginal, date 2016-02-28, item FOODS_3_120, limit units, stock given [c1.8]"
+    },
+    {
+     "id": "k2",
+     "record": "c1.6",
+     "stated": {
+      "source": "c1",
+      "metric": "order_units",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 0,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given",
+       "item": "FOODS_3_090"
+      }
+     },
+     "text": "units of one item to order on the day, tsb_negbin: 0 units; validation part, amount 60.0, arm marginal, date 2016-02-28, item FOODS_3_090, limit units, stock given [c1.6]"
+    },
+    {
+     "id": "k3",
+     "record": "c1.10",
+     "stated": {
+      "source": "c1",
+      "metric": "order_units",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 0,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given",
+       "item": "FOODS_3_252"
+      }
+     },
+     "text": "units of one item to order on the day, tsb_negbin: 0 units; validation part, amount 60.0, arm marginal, date 2016-02-28, item FOODS_3_252, limit units, stock given [c1.10]"
+    },
+    {
+     "id": "k4",
+     "record": "c1.9",
+     "stated": {
+      "source": "c1",
+      "metric": "wanted_units",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 185,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given",
+       "item": "FOODS_3_120"
+      }
+     },
+     "text": "units of one item wanted on the day with no limit, tsb_negbin: 185 units; validation part, amount 60.0, arm marginal, date 2016-02-28, item FOODS_3_120, limit units, stock given [c1.9]"
+    },
+    {
+     "id": "k5",
+     "record": "c1.7",
+     "stated": {
+      "source": "c1",
+      "metric": "wanted_units",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 245,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given",
+       "item": "FOODS_3_090"
+      }
+     },
+     "text": "units of one item wanted on the day with no limit, tsb_negbin: 245 units; validation part, amount 60.0, arm marginal, date 2016-02-28, item FOODS_3_090, limit units, stock given [c1.7]"
+    },
+    {
+     "id": "k6",
+     "record": "c1.11",
+     "stated": {
+      "source": "c1",
+      "metric": "wanted_units",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 124,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given",
+       "item": "FOODS_3_252"
+      }
+     },
+     "text": "units of one item wanted on the day with no limit, tsb_negbin: 124 units; validation part, amount 60.0, arm marginal, date 2016-02-28, item FOODS_3_252, limit units, stock given [c1.11]"
+    },
+    {
+     "id": "k7",
+     "record": "c1.2",
+     "stated": {
+      "source": "c1",
+      "metric": "units_wanted",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 554,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given"
+      }
+     },
+     "text": "units wanted on the day with no limit, all items that share the limit, tsb_negbin: 554 units; validation part, amount 60.0, arm marginal, date 2016-02-28, limit units, stock given [c1.2]"
+    },
+    {
+     "id": "k8",
+     "record": "c1.3",
+     "stated": {
+      "source": "c1",
+      "metric": "value_ordered",
+      "method": "tsb_negbin",
+      "part": "validation",
+      "scenario": "default",
+      "estimate": 298.8,
+      "target": {
+       "limit": "units",
+       "amount": 60.0,
+       "arm": "marginal",
+       "date": "2016-02-28",
+       "stock": "given"
+      }
+     },
+     "text": "value of the orders of the day, tsb_negbin: 298.8 dollars; validation part, amount 60.0, arm marginal, date 2016-02-28, limit units, stock given [c1.3]"
+    }
+   ],
+   "rejected": [],
+   "withdrawn": []
+  },
+  {
+   "type": "usage",
+   "input": 2,
+   "output": 787,
+   "cache_write": 2447,
+   "cache_read": 13206,
+   "cost_usd": 0.0935,
+   "seconds": 9.483,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "type": "text",
+   "text": "**Put all 60 units on FOODS_3_120 and order nothing of FOODS_3_090 or FOODS_3_252 today.**\n\nI read your 60 as 60 units for the day, shared only by these three items, with the stock positions you gave. I used the reference method's stored forecast (TSB, negative binomial) and the marginal-analysis rule. That rule gives each unit to the item where it is expected to gain most. One other method has a stored forecast (LightGBM), but I did not run the split with it.\n\n| Item | Stock + on order | Wanted with no limit | Order |\n|---|---|---|---|\n| FOODS_3_090 | 20 | 245 units | **0** |\n| FOODS_3_120 | 0 | 185 units | **60** |\n| FOODS_3_252 | 15 | 124 units | **0** |\n\n- **Why it all goes to one item:** FOODS_3_120 has nothing on hand or on order and sells about 43 units a day. Its price is also about three times the other two ($4.98 against about $1.50), so each lost sale costs more margin. Together the three items want 554 units with no limit, so 60 units leaves every item well short. The order is worth about $299.\n- **Can it be done:** the repository check passes. The orders are whole numbers, none is negative, they use exactly the 60-unit limit, and the method has a stored forecast for the default 2-day lead time.\n\n**Caveats:**\n- **Date of the forecast:** the split comes from the last day on record, 2016-02-28, with your stock positions put in. It is not a fresh forecast for today.\n- **This is one day's orders, not a measured result:** it comes with no fill rate, no cost and no interval. With the limit this tight, all three items will likely run short. FOODS_3_252 (15 units on hand, about 36 a day) and FOODS_3_090 (20 units, about 50 a day) will each probably sell out within a day.\n- **FOODS_3_090's demand may be understated:** 24% of its history is long runs with no sales, which may be stockouts or delistings. Its true need may be higher than the 245 units shown. FOODS_3_252 has no such runs, so its figures are reliable."
+  },
+  {
+   "type": "check",
+   "untraced_numbers": [],
+   "claims_checked": 8,
+   "claims_withdrawn": 0,
+   "withdrawn_figures": []
+  }
+ ]
+}

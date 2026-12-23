@@ -1,0 +1,55 @@
+# Hyperparameters chosen by `invopt tune` on the validation part. Do not edit by hand.
+glm_negbin:
+  alpha: 1.0e-06
+lasso_negbin:
+  alpha: 0.3
+lgbm_negbin:
+  colsample_bytree: 0.9066
+  learning_rate: 0.03722
+  min_child_samples: 50
+  n_estimators: 500
+  num_leaves: 127
+  reg_lambda: 44.77
+  subsample: 0.5083
+  tweedie_variance_power: 1.3836
+lgbm_quantile:
+  colsample_bytree: 0.6945
+  learning_rate: 0.09696
+  min_child_samples: 200
+  n_estimators: 300
+  num_leaves: 255
+  reg_lambda: 0.0347
+  subsample: 0.8442
+mlp_negbin:
+  alpha: 0.0001
+  batch_size: 1024
+  hidden:
+  - 64
+  - 32
+  learning_rate_init: 0.001
+  max_iter: 40
+rf_negbin:
+  max_depth: 16
+  max_features: 0.7
+  max_samples: 0.3
+  min_samples_leaf: 5
+  n_estimators: 300
+ridge_negbin:
+  alpha: 1000000.0
+xgb_negbin:
+  colsample_bytree: 0.9066
+  learning_rate: 0.03722
+  max_depth: 10
+  min_child_weight: 1.263
+  n_estimators: 500
+  reg_lambda: 44.77
+  subsample: 0.5083
+  tweedie_variance_power: 1.3836
+xgb_quantile:
+  colsample_bytree: 0.7627
+  learning_rate: 0.1224
+  max_depth: 10
+  min_child_weight: 2.161
+  n_estimators: 500
+  reg_lambda: 0.1742
+  subsample: 0.8607

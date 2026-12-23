@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="765" viewBox="0 0 624 765" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Daily batch inference and monitoring</title>
+<desc id="desc">Load the saved model and check it against the sales history. Predict demand and allocate orders under the cap. Save files and run monitoring. The status is ok, warn or fail. A failure returns exit code 1.</desc>
+<rect x="0" y="0" width="624" height="765" rx="15" fill="#181a1d" stroke="none" stroke-width="1.2" />
+<rect x="161" y="24" width="302" height="50" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="312" y="44.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">Load sales history and the</text>
+<text x="312" y="63.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">saved LightGBM model</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M312 74V99" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M308 94l4 5 4 -5" />
+<rect x="162" y="102" width="300" height="50" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="312" y="122.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">Check items, features and</text>
+<text x="312" y="141.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">forecast horizon</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M312 152V177" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M308 172l4 5 4 -5" />
+<rect x="162" y="180" width="300" height="50" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="312" y="200.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">Forecast three-day demand</text>
+<text x="312" y="219.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">and export quantiles</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M312 230V255" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M308 250l4 5 4 -5" />
+<rect x="160" y="258" width="304" height="50" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="312" y="278.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">Read a stock snapshot or</text>
+<text x="312" y="297.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">replay recent inventory</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M312 308V333" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M308 328l4 5 4 -5" />
+<rect x="153" y="336" width="318" height="50" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="312" y="366.44" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">Allocate orders under the daily cap</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M312 386V411" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M308 406l4 5 4 -5" />
+<rect x="168.5" y="414" width="287" height="50" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="312" y="444.44" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">Save orders and model details</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M312 464V489" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M308 484l4 5 4 -5" />
+<rect x="154" y="492" width="316" height="50" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="312" y="512.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">Check input quality, sales drift,</text>
+<text x="312" y="531.94" fill="#c9e8ff" font-size="16" text-anchor="middle" font-weight="600">forecast errors and empty shelves</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M312 542V567" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M308 562l4 5 4 -5" />
+<rect x="188" y="570" width="248" height="50" rx="13" fill="#041726" stroke="#437096" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="312" y="600.44" fill="#e1f1ff" font-size="16" text-anchor="middle" font-weight="600">Monitoring status?</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M312 620V636" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M312 636H118Q110 636 110 644V696" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M106 691l4 5 4 -5" />
+<rect x="85" y="652.5" width="50" height="26" rx="13" fill="#041726" stroke="#305776" stroke-width="1.2" />
+<text x="110" y="670.26" fill="#c9e8ff" font-size="14" text-anchor="middle" font-weight="600">ok</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M312 636V696" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M308 691l4 5 4 -5" />
+<rect x="280" y="652.5" width="64" height="26" rx="13" fill="#041726" stroke="#305776" stroke-width="1.2" />
+<text x="312" y="670.26" fill="#c9e8ff" font-size="14" text-anchor="middle" font-weight="600">warn</text>
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M312 636H506Q514 636 514 644V696" />
+<path fill="none" stroke="#95a7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M510 691l4 5 4 -5" />
+<rect x="489" y="652.5" width="50" height="26" rx="13" fill="#041726" stroke="#305776" stroke-width="1.2" />
+<text x="514" y="670.26" fill="#c9e8ff" font-size="14" text-anchor="middle" font-weight="600">fail</text>
+<rect x="19" y="699" width="182" height="44" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="110" y="726.1" fill="#c9e8ff" font-size="15" text-anchor="middle" font-weight="600">Checks passed</text>
+<rect x="221" y="699" width="182" height="44" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="312" y="726.1" fill="#c9e8ff" font-size="15" text-anchor="middle" font-weight="600">Review warnings</text>
+<rect x="423" y="699" width="182" height="44" rx="13" fill="#062f52" stroke="#13517e" stroke-width="1.2" />
+<text x="514" y="726.1" fill="#c9e8ff" font-size="15" text-anchor="middle" font-weight="600">Exit with code 1</text>
+</svg>

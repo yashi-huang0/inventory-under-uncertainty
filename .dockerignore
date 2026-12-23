@@ -1,0 +1,19 @@
+# Nothing of the data, the stored results, the kept models or the history goes into the image.
+data/
+reports/
+models/
+.venv/
+_private/
+.git/
+.github/
+
+# Not needed to run the commands.
+docs/
+notebooks/
+tests/
+**/__pycache__/
+**/*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.claude/
+kaggle.json

@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }}, Python ${{ matrix.python-version }}, ${{ matrix.extras }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The install of the README's quick start, on the oldest supported Python.
+          - os: ubuntu-latest
+            python-version: "3.10"
+            extras: dev
+          # Every optional component: the figures (matplotlib), the advisor's SDK and page.
+          # No job has credentials: no test and no step calls a paid API.
+          - os: ubuntu-latest
+            python-version: "3.12"
+            extras: dev,ml,agent
+          # The development machine is Windows.
+          - os: windows-latest
+            python-version: "3.12"
+            extras: dev
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install the package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[${{ matrix.extras }}]"
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Check formatting
+        run: ruff format --check .
+
+      - name: Test
+        run: pytest -q
+
+      # The quick start of the README, command for command.
+      - name: End-to-end run on synthetic data
+        run: |
+          invopt synthetic
+          invopt run --synthetic
+
+      - name: Replay a recorded advisor session offline
+        run: invopt agent --replay reports/agent_sessions/examples/split_60_units_with_check.json
+
+      # docs/OPERATIONS.md: one model kept on disk, then three steps that fit nothing.
+      - name: Operations workflow on synthetic data
+        run: |
+          invopt train --synthetic --model lgbm_negbin
+          invopt predict --synthetic
+          invopt replenish --synthetic --capacity 40
+          invopt monitor --synthetic --window 28
