@@ -1,5 +1,7 @@
 # From Demand Forecasting to Inventory Decisions
 
+[![CI](https://github.com/yashi-huang0/inventory-under-uncertainty/actions/workflows/ci.yml/badge.svg)](https://github.com/yashi-huang0/inventory-under-uncertainty/actions/workflows/ci.yml)
+
 **When should a retailer improve its forecast, and when should it change how it allocates inventory?**
 
 In a simulation of 1,437 grocery items, LightGBM held **11.8% less inventory by value** than an intermittent-demand baseline while filling 95.2% of demand versus 94.7%. Both policies targeted 95% using settings chosen before the test period.
